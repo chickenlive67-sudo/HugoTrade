@@ -1,0 +1,2 @@
+# HugoTrade
+HugoTrade Privacy Policy
