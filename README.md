@@ -1,35 +1,32 @@
 # HugoTrade
 HugoTrade Privacy Policy
-🔴 HugoTrade 🟣
 
-Deine Trading-Plattform für HugoSMP.
 
-⸻
+🔴 Chicken Live © 2026 🟣
+
+☁️ HugoTrade
+
+Willkommen bei HugoTrade!
+
+🛒 Dein Marktplatz für HugoSMP
 
 ✨ Funktionen
 
-👤 Spielerprofile
-💰 Kontostand
-🛒 Marktplatz
-📦 Angebote
-📈 Preisverlauf
-🏰 Clans
-📊 Statistiken
-🔔 Live-Aktivitäten
-
-⸻
+* 👤 Spielerprofile
+* 💰 Kontostand
+* ⏱️ Spielzeit
+* 🛒 Marktplatz
+* 📦 Angebote
+* 📈 Preisübersicht
+* 🏰 Clans
+* 📊 Statistiken
 
 🌐 Website
 
-🔗 https://chickenlive67-sudo.github.io/HugoTrade/
-
-⸻
+HugoTrade öffnen
 
 ⚠️ Hinweis
 
 HugoTrade ist ein unabhängiges Fanprojekt und steht nicht offiziell mit HugoSMP in Verbindung.
 
-⸻
-
-🔴 Chicken Live © 2026 🟣
-
+© Chicken Live
