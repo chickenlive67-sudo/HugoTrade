@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 
 <html lang="de">
@@ -12,661 +14,127 @@
 
 <style>
 
-:root{
+:root{--red:#e53949;--dark:#25283a;--muted:#8790a3;--glass:rgba(255,255,255,.91);--line:rgba(220,225,236,.9);--text:#252b3b;--soft:#f4f6fa;--sidebar-width:245px;--mobile-sidebar-width:125px}
 
- --red:#e53949;
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:#76b9ee;font-size:15px}
 
- --dark:#25283a;
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:linear-gradient(180deg,#42a5f5 0%,#70c1ff 55%,#a9ddff 100%)}
 
- --muted:#8790a3;
+body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 800'%3E%3Cg fill='white'%3E%3Cpath d='M100 140h70V100h110v40h50v40h40v40H80v-40h20z'/%3E%3Cpath d='M460 250h80v-40h100v40h50v40h40v40H440v-40h20z'/%3E%3Cpath d='M900 180h70v-40h110v40h50v40h40v40H880v-40h20z'/%3E%3Cpath d='M1150 390h70v-40h100v40h50v40h40v40h-280v-40h20z'/%3E%3Cpath d='M650 70h60V30h100v40h50v40h30v40H630v-40h20z'/%3E%3C/g%3E%3C/svg%3E");background-size:cover;background-position:center;background-repeat:no-repeat}
 
- --glass:rgba(255,255,255,.91);
+body.dark{--glass:rgba(31,35,51,.94);--line:#41475b;--text:#f4f5fa;--muted:#b0b6c7;--soft:#252a3b}
 
- --line:rgba(220,225,236,.9);
+button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh}
 
- --text:#252b3b;
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-width);background:var(--glass);backdrop-filter:blur(18px);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;z-index:10;overflow-y:auto}
 
- --soft:#f4f6fa;
+.logo{font-size:25px;font-weight:900;color:var(--red);padding:8px 10px 28px;white-space:nowrap}.logo span{color:var(--text)}
 
- --sidebar-width:245px;
+.nav-label{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--muted);padding:10px}
 
- --mobile-sidebar-width:125px;
+.nav-btn{width:100%;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:var(--text);border-radius:11px;padding:12px 10px;margin:2px 0;text-align:left;font-weight:650;transition:.18s;white-space:nowrap}
 
-}
+.nav-btn:hover,.nav-btn.active{background:#ffeaed;color:var(--red)}body.dark .nav-btn:hover,body.dark .nav-btn.active{background:#4b2938}
 
-*{box-sizing:border-box}
+.nav-icon{font-size:19px;width:23px;text-align:center;flex-shrink:0}.sidebar-bottom{margin-top:auto}
 
-body{
+.main{margin-left:var(--sidebar-width);padding:28px;min-height:100vh}
 
- margin:0;
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}.topbar h1{font-size:27px;margin:0}
 
- font-family:Arial,sans-serif;
+.subtitle{color:var(--muted);font-size:13px;margin-top:6px}.user-pill{background:var(--glass);border:1px solid var(--line);padding:10px 15px;border-radius:30px;font-weight:bold}
 
- color:var(--text);
+.page{display:none}.page.active{display:block}
 
- background:#76b9ee;
+.card{background:var(--glass);backdrop-filter:blur(15px);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 8px 25px rgba(34,54,83,.09)}
 
- font-size:15px;
+.card h2,.card h3{margin-top:0}.welcome{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:150px}
 
-}
+.welcome h2{font-size:25px;margin-bottom:9px}.welcome p{color:var(--muted);line-height:1.6}.welcome-icon{font-size:60px}
 
-body:before{
+.section-title{font-size:18px;margin:25px 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
 
- content:"";
+.stat{min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:12px}.stat-label{font-weight:bold;color:var(--muted)}.stat-value{font-size:23px;font-weight:850}
 
- position:fixed;
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:17px}
 
- inset:0;
+.tile-icon{font-size:25px}.tile h3{font-size:14px;margin:10px 0 5px}.tile p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
 
- z-index:-2;
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--glass);color:var(--text);outline:none;width:100%;margin:8px 0 14px}
 
- background:linear-gradient(180deg,#42a5f5 0%,#70c1ff 55%,#a9ddff 100%);
+.row .field{flex:1;min-width:170px}.btn{border:0;border-radius:10px;background:var(--red);color:white;padding:11px 16px;font-weight:bold}.btn:hover{background:#bd293b}.btn.light{background:var(--soft);color:var(--text)}
 
-}
+.item-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.item{background:var(--glass);border:1px solid var(--line);border-radius:14px;padding:17px}
 
-body:after{
+.item-icon{font-size:30px}.item h3{margin:9px 0}.muted{color:var(--muted)}
 
- content:"";
+.notice{background:#fff4df;color:#825817;padding:13px;border-radius:10px;margin:14px 0;font-size:13px}body.dark .notice{background:#4d402b;color:#ffe1a6}
 
- position:fixed;
+.chat-box{height:300px;overflow:auto;background:var(--soft);border-radius:12px;padding:13px;margin:12px 0}
 
- inset:0;
+.message{background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}.message strong{color:var(--red)}
 
- z-index:-1;
+.settings-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}
 
- pointer-events:none;
-
- background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 800'%3E%3Cg fill='white'%3E%3Cpath d='M100 140h70V100h110v40h50v40h40v40H80v-40h20z'/%3E%3Cpath d='M460 250h80v-40h100v40h50v40h40v40H440v-40h20z'/%3E%3Cpath d='M900 180h70v-40h110v40h50v40h40v40H880v-40h20z'/%3E%3Cpath d='M1150 390h70v-40h100v40h50v40h40v40h-280v-40h20z'/%3E%3Cpath d='M650 70h60V30h100v40h50v40h30v40H630v-40h20z'/%3E%3C/g%3E%3C/svg%3E");
-
- background-size:cover;
-
- background-position:center;
-
- background-repeat:no-repeat;
-
-}
-
-body.dark{
-
- --glass:rgba(31,35,51,.94);
-
- --line:#41475b;
-
- --text:#f4f5fa;
-
- --muted:#b0b6c7;
-
- --soft:#252a3b;
-
-}
-
-button,input,select{font:inherit}
-
-button{cursor:pointer}
-
-.app{min-height:100vh}
-
-.sidebar{
-
- position:fixed;
-
- left:0;
-
- top:0;
-
- bottom:0;
-
- width:var(--sidebar-width);
-
- background:var(--glass);
-
- backdrop-filter:blur(18px);
-
- border-right:1px solid var(--line);
-
- padding:22px 14px;
-
- display:flex;
-
- flex-direction:column;
-
- z-index:10;
-
- overflow-y:auto;
-
-}
-
-.logo{
-
- font-size:25px;
-
- font-weight:900;
-
- color:var(--red);
-
- padding:8px 10px 28px;
-
- white-space:nowrap;
-
-}
-
-.logo span{color:var(--text)}
-
-.nav-label{
-
- font-size:10px;
-
- font-weight:800;
-
- letter-spacing:1.5px;
-
- color:var(--muted);
-
- padding:10px;
-
-}
-
-.nav-btn{
-
- width:100%;
-
- display:flex;
-
- align-items:center;
-
- gap:12px;
-
- border:0;
-
- background:transparent;
-
- color:var(--text);
-
- border-radius:11px;
-
- padding:12px 10px;
-
- margin:2px 0;
-
- text-align:left;
-
- font-weight:650;
-
- transition:.18s;
-
- white-space:nowrap;
-
-}
-
-.nav-btn:hover,.nav-btn.active{
-
- background:#ffeaed;
-
- color:var(--red);
-
-}
-
-body.dark .nav-btn:hover,body.dark .nav-btn.active{
-
- background:#4b2938;
-
-}
-
-.nav-icon{
-
- font-size:19px;
-
- width:23px;
-
- text-align:center;
-
- flex-shrink:0;
-
-}
-
-.sidebar-bottom{margin-top:auto}
-
-.main{
-
- margin-left:var(--sidebar-width);
-
- padding:28px;
-
- min-height:100vh;
-
-}
-
-.topbar{
-
- display:flex;
-
- justify-content:space-between;
-
- align-items:center;
-
- margin-bottom:22px;
-
- gap:12px;
-
-}
-
-.topbar h1{font-size:27px;margin:0}
-
-.subtitle{color:var(--muted);font-size:13px;margin-top:6px}
-
-.user-pill{
-
- background:var(--glass);
-
- border:1px solid var(--line);
-
- padding:10px 15px;
-
- border-radius:30px;
-
- font-weight:bold;
-
-}
-
-.page{display:none}
-
-.page.active{display:block}
-
-.card{
-
- background:var(--glass);
-
- backdrop-filter:blur(15px);
-
- border:1px solid var(--line);
-
- border-radius:17px;
-
- padding:21px;
-
- box-shadow:0 8px 25px rgba(34,54,83,.09);
-
-}
-
-.card h2,.card h3{margin-top:0}
-
-.welcome{
-
- display:flex;
-
- align-items:center;
-
- justify-content:space-between;
-
- gap:20px;
-
- min-height:150px;
-
-}
-
-.welcome h2{font-size:25px;margin-bottom:9px}
-
-.welcome p{color:var(--muted);line-height:1.6}
-
-.welcome-icon{font-size:60px}
-
-.section-title{font-size:18px;margin:25px 0 13px}
-
-.grid{
-
- display:grid;
-
- grid-template-columns:repeat(2,minmax(0,1fr));
-
- gap:15px;
-
-}
-
-.stat{
-
- min-height:120px;
-
- display:flex;
-
- flex-direction:column;
-
- justify-content:center;
-
- gap:12px;
-
-}
-
-.stat-label{font-weight:bold;color:var(--muted)}
-
-.stat-value{font-size:23px;font-weight:850}
-
-.stat-emoji{font-size:23px}
-
-.tiles{
-
- display:grid;
-
- grid-template-columns:repeat(4,minmax(0,1fr));
-
- gap:13px;
-
-}
-
-.tile{
-
- background:var(--glass);
-
- border:1px solid var(--line);
-
- border-radius:14px;
-
- padding:17px;
-
-}
-
-.tile-icon{font-size:25px}
-
-.tile h3{font-size:14px;margin:10px 0 5px}
-
-.tile p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
-
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-
-.field{
-
- padding:12px 14px;
-
- border:1px solid var(--line);
-
- border-radius:10px;
-
- background:var(--glass);
-
- color:var(--text);
-
- outline:none;
-
- width:100%;
-
- margin:8px 0 14px;
-
-}
-
-.row .field{flex:1;min-width:170px}
-
-.btn{
-
- border:0;
-
- border-radius:10px;
-
- background:var(--red);
-
- color:white;
-
- padding:11px 16px;
-
- font-weight:bold;
-
-}
-
-.btn:hover{background:#bd293b}
-
-.btn.light{background:var(--soft);color:var(--text)}
-
-.item-grid{
-
- display:grid;
-
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-
- gap:14px;
-
-}
-
-.item{
-
- background:var(--glass);
-
- border:1px solid var(--line);
-
- border-radius:14px;
-
- padding:17px;
-
-}
-
-.item-icon{font-size:30px}
-
-.item h3{margin:9px 0}
-
-.muted{color:var(--muted)}
-
-.notice{
-
- background:#fff4df;
-
- color:#825817;
-
- padding:13px;
-
- border-radius:10px;
-
- margin:14px 0;
-
- font-size:13px;
-
-}
-
-body.dark .notice{background:#4d402b;color:#ffe1a6}
-
-.chat-box{
-
- height:300px;
-
- overflow:auto;
-
- background:var(--soft);
-
- border-radius:12px;
-
- padding:13px;
-
- margin:12px 0;
-
-}
-
-.message{
-
- background:var(--glass);
-
- border:1px solid var(--line);
-
- border-radius:10px;
-
- padding:10px;
-
- margin-bottom:8px;
-
-}
-
-.message strong{color:var(--red)}
-
-.settings-row{
-
- display:flex;
-
- justify-content:space-between;
-
- align-items:center;
-
- gap:15px;
-
- padding:17px 0;
-
- border-bottom:1px solid var(--line);
-
-}
-
-.settings-row p{margin:6px 0 0}
-
-.setting-control{
-
- width:180px;
-
- max-width:45%;
-
- accent-color:var(--red);
-
-}
-
-.setting-value{
-
- min-width:55px;
-
- text-align:right;
-
- font-weight:bold;
-
- color:var(--red);
-
-}
+.settings-row p{margin:6px 0 0}.setting-control{width:180px;max-width:45%;accent-color:var(--red)}.setting-value{min-width:55px;text-align:right;font-weight:bold;color:var(--red)}
 
 .empty{text-align:center;padding:35px;color:var(--muted)}
 
-@media(max-width:900px){
+/* Spielerprofil */
 
- .tiles{grid-template-columns:repeat(2,1fr)}
+.profile-hero{position:relative;overflow:hidden;border-radius:20px;padding:25px;background:linear-gradient(120deg,#30233f,#73304d,#a92e49);color:white;min-height:210px;display:flex;align-items:center;gap:22px}
 
-}
+.profile-hero:after{content:"";position:absolute;width:260px;height:260px;right:-70px;top:-130px;border-radius:50%;background:rgba(255,255,255,.09)}
+
+.profile-skin{width:125px;height:175px;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 8px 8px #170e1b66)}
+
+.profile-name{font-size:30px;font-weight:900;margin:0 0 8px}.profile-tag{font-size:12px;opacity:.8}
+
+.profile-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.profile-actions button{border:1px solid #ffffff55;background:#ffffff20;color:white;padding:10px 13px;border-radius:10px;font-weight:bold}
+
+.profile-actions button:hover{background:#ffffff35}
+
+.profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:15px}
+
+.profile-stat{background:var(--glass);border:1px solid var(--line);padding:17px;border-radius:14px}.profile-stat strong{display:block;font-size:23px;margin-top:9px}.profile-stat span{font-size:12px;color:var(--muted)}
+
+.profile-columns{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:16px}
+
+.profile-tab{border:0;background:var(--soft);color:var(--text);padding:10px 14px;border-radius:9px;font-weight:bold}.profile-tab.active{background:var(--red);color:white}
+
+.vouch-entry{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+
+.vouch-count{color:#25a56a;font-weight:bold}.profile-link{display:flex;gap:8px;align-items:center;background:var(--soft);padding:10px;border-radius:10px;margin-top:12px;overflow-wrap:anywhere;font-size:12px}
+
+.profile-link button{flex-shrink:0}.profile-demo{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}
+
+@media(max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+
+@media(max-width:750px){.profile-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-columns{grid-template-columns:1fr}.profile-hero{padding:15px;gap:10px}.profile-skin{width:85px;height:135px}.profile-name{font-size:21px}}
 
 @media(max-width:650px){
 
- .sidebar{
+.sidebar{width:var(--mobile-sidebar-width);padding:9px 5px}.logo{font-size:15px;padding:7px 4px 13px;text-align:center}
 
-  width:var(--mobile-sidebar-width);
+.nav-label{font-size:8px;letter-spacing:.5px;padding:7px 4px}.nav-btn{font-size:10px;gap:4px;padding:9px 4px;margin:2px 0;border-radius:8px;line-height:1.2}
 
-  padding:9px 5px;
+.nav-icon{font-size:14px;width:17px}.main{margin-left:var(--mobile-sidebar-width);padding:12px 8px}
 
- }
+.topbar h1{font-size:18px}.subtitle{font-size:11px}.user-pill{display:none}.stat-value{font-size:16px;overflow-wrap:anywhere}.stat-label{font-size:12px}
 
- .logo{
+.card{padding:12px;border-radius:13px}.welcome{gap:7px;min-height:120px}.welcome h2{font-size:19px}.welcome p{font-size:12px}.welcome-icon{font-size:30px}
 
-  font-size:15px;
+.grid{gap:8px}.stat{min-height:105px;gap:8px}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 
-  padding:7px 4px 13px;
+.tile{padding:10px}.tile h3{font-size:12px}.tile p{font-size:10px}.item-grid{grid-template-columns:1fr}
 
-  text-align:center;
+.section-title{font-size:16px;margin:18px 0 10px}.field{padding:10px;font-size:13px}.btn{padding:10px 12px;font-size:12px}
 
- }
-
- .nav-label{
-
-  font-size:8px;
-
-  letter-spacing:.5px;
-
-  padding:7px 4px;
-
- }
-
- .nav-btn{
-
-  font-size:10px;
-
-  gap:4px;
-
-  padding:9px 4px;
-
-  margin:2px 0;
-
-  border-radius:8px;
-
-  line-height:1.2;
-
- }
-
- .nav-icon{
-
-  font-size:14px;
-
-  width:17px;
-
- }
-
- .main{
-
-  margin-left:var(--mobile-sidebar-width);
-
-  padding:12px 8px;
-
- }
-
- .topbar h1{font-size:18px}
-
- .subtitle{font-size:11px}
-
- .user-pill{display:none}
-
- .stat-value{font-size:16px;overflow-wrap:anywhere}
-
- .stat-label{font-size:12px}
-
- .card{padding:12px;border-radius:13px}
-
- .welcome{gap:7px;min-height:120px}
-
- .welcome h2{font-size:19px}
-
- .welcome p{font-size:12px}
-
- .welcome-icon{font-size:30px}
-
- .grid{gap:8px}
-
- .stat{min-height:105px;gap:8px}
-
- .tiles{
-
-  grid-template-columns:repeat(2,minmax(0,1fr));
-
-  gap:8px;
-
- }
-
- .tile{padding:10px}
-
- .tile h3{font-size:12px}
-
- .tile p{font-size:10px}
-
- .item-grid{grid-template-columns:1fr}
-
- .section-title{font-size:16px;margin:18px 0 10px}
-
- .field{padding:10px;font-size:13px}
-
- .btn{padding:10px 12px;font-size:12px}
-
- .settings-row{gap:8px;padding:12px 0}
-
- .settings-row p{font-size:11px}
-
- .setting-control{width:100px}
-
- .chat-box{height:250px}
+.settings-row{gap:8px;padding:12px 0}.settings-row p{font-size:11px}.setting-control{width:100px}.chat-box{height:250px}
 
 }
 
-@media(max-width:380px){
-
- .nav-btn{font-size:9px}
-
- .nav-icon{font-size:13px;width:15px}
-
- .grid{grid-template-columns:1fr}
-
-}
+@media(max-width:380px){.nav-btn{font-size:9px}.nav-icon{font-size:13px;width:15px}.grid{grid-template-columns:1fr}}
 
 </style>
 
@@ -684,7 +152,7 @@ body.dark .notice{background:#4d402b;color:#ffe1a6}
 
  <button class="nav-btn active" onclick="page('home',this)"><span class="nav-icon">🏠</span>Startseite</button>
 
- <button class="nav-btn" onclick="page('profile',this)"><span class="nav-icon">👤</span>Profil</button>
+ <button class="nav-btn" onclick="openProfile('ChickenLive')"><span class="nav-icon">👤</span>Profil</button>
 
  <button class="nav-btn" onclick="page('market',this)"><span class="nav-icon">🛒</span>Marktplatz</button>
 
@@ -704,9 +172,9 @@ body.dark .notice{background:#4d402b;color:#ffe1a6}
 
  <div class="sidebar-bottom">
 
-  <div class="nav-label">PERSÖNLICH</div>
+ <div class="nav-label">PERSÖNLICH</div>
 
-  <button class="nav-btn" onclick="page('settings',this)"><span class="nav-icon">⚙️</span>Einstellungen</button>
+ <button class="nav-btn" onclick="page('settings',this)"><span class="nav-icon">⚙️</span>Einstellungen</button>
 
  </div>
 
@@ -714,49 +182,23 @@ body.dark .notice{background:#4d402b;color:#ffe1a6}
 
 <main class="main">
 
- <header class="topbar">
-
-  <div>
-
-   <h1 id="heading">🏠 Startseite</h1>
-
-   <div class="subtitle">Dein HugoSMP-Marktplatz</div>
-
-  </div>
-
-  <div class="user-pill">🐔 Chicken Live</div>
-
- </header>
+ <div class="topbar"><div><h1 id="heading">🏠 Startseite</h1><div class="subtitle">Dein HugoSMP-Dashboard</div></div><div class="user-pill">👤 Chicken Live</div></div>
 
  <section class="page active" id="home">
 
-  <div class="card welcome">
+  <div class="card welcome"><div><h2>Willkommen bei HugoTrade!</h2><p>Dein Marktplatz für HugoSMP.<br>Finde Angebote, entdecke Items und verwalte dein Profil.</p></div><div class="welcome-icon">⚔️</div></div>
 
-   <div>
-
-    <span class="muted">WILLKOMMEN BEI</span>
-
-    <h2>HugoTrade ☁️</h2>
-
-    <p>Deine Plattform für Handel, Preise und die Community von HugoSMP.</p>
-
-   </div>
-
-   <div class="welcome-icon">🏡</div>
-
-  </div>
-
-  <h2 class="section-title">Dein Dashboard</h2>
+  <h2 class="section-title">Dein Überblick</h2>
 
   <div class="grid">
 
-   <div class="card stat"><div class="stat-label">👤 Name</div><div class="stat-value">Chicken Live</div></div>
-
    <div class="card stat"><div class="stat-label">💰 Kontostand</div><div class="stat-value">-- HugoPay</div></div>
 
-   <div class="card stat"><div class="stat-label">🏰 Clan</div><div class="stat-value">--</div></div>
+   <div class="card stat"><div class="stat-label">🛡️ Clan</div><div class="stat-value">Noch nicht verbunden</div></div>
 
-   <div class="card stat"><div class="stat-label">⏱️ Playtime</div><div class="stat-value">-- Stunden</div></div>
+   <div class="card stat"><div class="stat-label">⏱️ Spielzeit</div><div class="stat-value">-- Stunden</div></div>
+
+   <div class="card stat"><div class="stat-label">📦 Aktive Angebote</div><div class="stat-value">0 Angebote</div></div>
 
   </div>
 
@@ -764,13 +206,13 @@ body.dark .notice{background:#4d402b;color:#ffe1a6}
 
   <div class="tiles">
 
-   <div class="tile"><div class="tile-icon">🛒</div><h3>Marktplatz</h3><p>Items kaufen und verkaufen.</p></div>
+   <div class="tile"><div class="tile-icon">🛒</div><h3>Marktplatz</h3><p>Durchsuche Angebote anderer Spieler.</p></div>
 
-   <div class="tile"><div class="tile-icon">👾</div><h3>Spawner</h3><p>Spawner und Preise entdecken.</p></div>
+   <div class="tile"><div class="tile-icon">👾</div><h3>Spawner</h3><p>Entdecke Spawner und ihre Preise.</p></div>
 
-   <div class="tile"><div class="tile-icon">📈</div><h3>Item-Analyse</h3><p>Preise und Entwicklungen verfolgen.</p></div>
+   <div class="tile"><div class="tile-icon">📈</div><h3>Item-Analyse</h3><p>Behalte Preisentwicklungen im Blick.</p></div>
 
-   <div class="tile"><div class="tile-icon">🗺️</div><h3>Schematics</h3><p>Bauwerke entdecken und handeln.</p></div>
+   <div class="tile"><div class="tile-icon">👤</div><h3>Spielerprofile</h3><p>Zeige dein Profil und deine Vouches.</p></div>
 
   </div>
 
@@ -778,63 +220,115 @@ body.dark .notice{background:#4d402b;color:#ffe1a6}
 
  <section class="page" id="profile">
 
-  <div class="grid">
+  <div class="profile-hero">
 
-   <div class="card stat"><div class="stat-label">👤 Name</div><div class="stat-value">Chicken Live</div></div>
+   <img id="profile-skin" class="profile-skin" src="https://mc-heads.net/body/ChickenLive/180" alt="Minecraft Skin">
 
-   <div class="card stat"><div class="stat-label">💰 Kontostand</div><div class="stat-value">-- HugoPay</div></div>
+   <div style="position:relative;z-index:1">
 
-   <div class="card stat"><div class="stat-label">🏰 Clan</div><div class="stat-value">--</div></div>
+    <div class="profile-tag">HUGOTRADE SPIELERPROFIL</div>
 
-   <div class="card stat"><div class="stat-label">⏱️ Playtime</div><div class="stat-value">-- Stunden</div></div>
+    <h2 class="profile-name" id="profile-name">ChickenLive</h2>
+
+    <div class="profile-tag">HugoSMP Spieler</div>
+
+    <div class="profile-actions">
+
+     <button onclick="copyProfileLink()">🔗 Profil teilen</button>
+
+     <button onclick="giveDemoVouch()">⭐ Vouch geben</button>
+
+    </div>
+
+   </div>
 
   </div>
 
-  <p class="muted">Profilwerte werden später mit HugoSMP verbunden.</p>
+  <div class="profile-link"><span id="profile-url"></span><button class="btn" onclick="copyProfileLink()">Kopieren</button></div>
+
+  <div class="profile-stats">
+
+   <div class="profile-stat"><span>💰 Kontostand</span><strong>--</strong></div>
+
+   <div class="profile-stat"><span>🛡️ Clan</span><strong>--</strong></div>
+
+   <div class="profile-stat"><span>⏱️ Spielzeit</span><strong>--</strong></div>
+
+   <div class="profile-stat"><span>⭐ Vouches</span><strong id="profile-vouches">0</strong></div>
+
+  </div>
+
+  <div class="profile-columns">
+
+   <div class="card">
+
+    <h3>🎒 Spieler-Inventar</h3>
+
+    <div class="row" style="margin-bottom:13px">
+
+     <button class="profile-tab active" onclick="profileTab('invsee',this)">Invsee</button>
+
+     <button class="profile-tab" onclick="profileTab('enderchest',this)">Enderchest</button>
+
+    </div>
+
+    <div id="profile-inventory" class="empty">🎒 Inventardaten noch nicht verfügbar.</div>
+
+   </div>
+
+   <div class="card">
+
+    <h3>⭐ Spieler-Vouches</h3>
+
+    <p class="muted" style="font-size:13px">Andere Spieler können deine Trades bewerten.</p>
+
+    <div id="vouch-list"><div class="empty">Noch keine Vouches vorhanden.</div></div>
+
+    <div class="profile-demo">Hinweis: Vouches sind aktuell nur eine lokale Demo auf diesem Gerät. Für echte, öffentliche Bewertungen braucht HugoTrade eine Datenbank und eine Server-Anbindung.</div>
+
+   </div>
+
+  </div>
 
  </section>
 
  <section class="page" id="market">
 
-  <div class="card">
+  <div class="card"><h2>🛒 Marktplatz</h2><p class="muted">Kaufe und verkaufe Items mit anderen HugoSMP-Spielern.</p>
 
-   <h2>🛒 Marktplatz</h2>
-
-   <p class="muted">Kaufe und verkaufe Items mit anderen Spielern.</p>
-
-   <button class="btn" onclick="alert('Dafür wird noch eine Datenbank und Serveranbindung benötigt.')">＋ Angebot erstellen</button>
+   <div class="row"><input class="field" placeholder="Angebote durchsuchen..." oninput="filter(this,'market-items')"><button class="btn" onclick="alert('Angebote erstellen benötigt noch eine HugoPay- und Server-Anbindung.')">＋ Angebot erstellen</button></div>
 
   </div>
 
   <h2 class="section-title">Aktuelle Angebote</h2>
 
-  <div class="notice">Hier erscheinen später echte Angebote von Spielern.</div>
+  <div class="item-grid" id="market-items">
+
+   <div class="item"><div class="item-icon">💎</div><h3>Diamanten</h3><p class="muted">Noch keine echten Angebote vorhanden.</p></div>
+
+   <div class="item"><div class="item-icon">🔥</div><h3>Netherite</h3><p class="muted">Noch keine echten Angebote vorhanden.</p></div>
+
+   <div class="item"><div class="item-icon">👾</div><h3>Spawner</h3><p class="muted">Noch keine echten Angebote vorhanden.</p></div>
+
+  </div>
 
  </section>
 
  <section class="page" id="spawner">
 
-  <div class="card">
+  <div class="card"><h2>👾 Spawner-Übersicht</h2><p class="muted">Eine Übersicht aller Spawner auf HugoSMP.</p><input class="field" placeholder="Spawner suchen..." oninput="filter(this,'spawner-items')"></div>
 
-   <h2>👾 Spawner</h2>
+  <h2 class="section-title">Spawner</h2>
 
-   <p class="muted">Suche nach Spawnern und ihren Preisen.</p>
+  <div class="item-grid" id="spawner-items">
 
-   <input class="field" placeholder="Spawner suchen..." oninput="filter(this,'spawner-list')">
+   <div class="item"><div class="item-icon">🐔</div><h3>Hühner-Spawner</h3><p class="muted">Preis: Noch keine Serverdaten</p></div>
 
-  </div>
+   <div class="item"><div class="item-icon">🐄</div><h3>Kuh-Spawner</h3><p class="muted">Preis: Noch keine Serverdaten</p></div>
 
-  <div class="notice">Preise werden später aus HugoSMP-Daten geladen.</div>
+   <div class="item"><div class="item-icon">🧟</div><h3>Zombie-Spawner</h3><p class="muted">Preis: Noch keine Serverdaten</p></div>
 
-  <div class="item-grid" id="spawner-list">
-
-   <div class="item"><div class="item-icon">💀</div><h3>Skelett-Spawner</h3><p class="muted">Preis noch nicht verfügbar</p></div>
-
-   <div class="item"><div class="item-icon">🐄</div><h3>Kuh-Spawner</h3><p class="muted">Preis noch nicht verfügbar</p></div>
-
-   <div class="item"><div class="item-icon">🔥</div><h3>Blaze-Spawner</h3><p class="muted">Preis noch nicht verfügbar</p></div>
-
-   <div class="item"><div class="item-icon">🧟</div><h3>Zombie-Spawner</h3><p class="muted">Preis noch nicht verfügbar</p></div>
+   <div class="item"><div class="item-icon">💀</div><h3>Skelett-Spawner</h3><p class="muted">Preis: Noch keine Serverdaten</p></div>
 
   </div>
 
@@ -842,33 +336,23 @@ body.dark .notice{background:#4d402b;color:#ffe1a6}
 
  <section class="page" id="analysis">
 
-  <div class="card">
+  <div class="card"><h2>📈 Item-Analyse</h2><p class="muted">Beobachte, wie sich die Preise von Items verändern.</p>
 
-   <h2>📈 Item-Analyse</h2>
+   <div class="row"><input id="item-search" class="field" placeholder="Item-Namen eingeben..."><button class="btn" onclick="analyse()">Analysieren</button></div>
 
-   <p class="muted">Suche ein Item, um Preise und Veränderungen zu sehen.</p>
-
-   <input id="item-search" class="field" placeholder="Item suchen..." oninput="analyse()">
-
-   <div id="analysis-result" class="empty">🔎 Suche ein Item.</div>
+   <div id="analysis-result" class="notice">🔎 Suche ein Item, um die Analyse zu starten.</div>
 
   </div>
 
-  <div class="notice">Für echte Preisverläufe benötigen wir historische Marktdaten.</div>
+  <h2 class="section-title">Preisentwicklung</h2>
+
+  <div class="card"><div class="empty">📊 Sobald HugoTrade Serverdaten erhält, werden hier Preisverläufe angezeigt.</div></div>
 
  </section>
 
  <section class="page" id="schematics">
 
-  <div class="card">
-
-   <h2>🗺️ Schematics</h2>
-
-   <p class="muted">Lade deine Bauwerke hoch und verkaufe sie für Ingame-Geld.</p>
-
-   <button class="btn" onclick="alert('Der echte Upload benötigt noch Speicherplatz und HugoPay-Anbindung.')">＋ Schematic hochladen</button>
-
-  </div>
+  <div class="card"><h2>🗺️ Schematics</h2><p class="muted">Teile deine Bauwerke und entdecke Schematics anderer Spieler.</p><button class="btn" onclick="alert('Der Upload benötigt noch Speicherplatz und HugoPay-Anbindung.')">＋ Schematic hochladen</button></div>
 
   <h2 class="section-title">Beliebte Schematics</h2>
 
@@ -876,381 +360,80 @@ body.dark .notice{background:#4d402b;color:#ffe1a6}
 
  </section>
 
- <section class="page" id="orders">
+ <section class="page" id="orders"><div class="card"><h2>📦 Orders</h2><p class="muted">Alle aktuellen Orders aus dem Spiel.</p><div class="notice">Noch keine Verbindung zu den Ingame-Orders.</div></div></section>
 
-  <div class="card">
+ <section class="page" id="live"><div class="card"><h2>🔴 HugoSMP Live</h2><p class="muted">Was passiert gerade auf dem Server?</p><div class="notice">Hier erscheinen später News, Events und aktuelle Spielerzahlen.</div></div></section>
 
-   <h2>📦 Orders</h2>
+ <section class="page" id="chat"><div class="card"><h2>💬 Globaler Chat</h2><p class="muted">Unterhalte dich mit der HugoTrade-Community.</p><div class="notice">Demo-Chat: Nachrichten sind noch nicht für andere Nutzer sichtbar.</div><div class="chat-box" id="chat-box"><div class="empty">Noch keine Nachrichten.</div></div><form class="row" onsubmit="send(event)"><input id="chat-input" class="field" placeholder="Nachricht schreiben..." required><button class="btn">Senden</button></form></div></section>
 
-   <p class="muted">Alle aktuellen Orders aus dem Spiel.</p>
+ <section class="page" id="favorites"><div class="card"><h2>⭐ Merkliste</h2><p class="muted">Deine gespeicherten Angebote, Items und Schematics.</p><div id="favorite-list" class="item-grid"><div class="empty">Noch nichts gespeichert.</div></div></div></section>
 
-   <div class="notice">Noch keine Verbindung zu den Ingame-Orders.</div>
+ <section class="page" id="settings"><div class="card"><h2>⚙️ Einstellungen</h2>
 
-  </div>
+  <div class="settings-row"><div><strong>Schriftgröße</strong><p class="muted">Passe die Textgröße an.</p></div><select id="font-setting" class="field" style="max-width:130px;margin:0" onchange="setFont(this.value)"><option value="15">Mittel</option><option value="13">Klein</option><option value="17">Groß</option><option value="19">Sehr groß</option></select></div>
 
- </section>
+  <div class="settings-row"><div><strong>🌙 Dunkles Design</strong><p class="muted">Helles oder dunkles Design.</p></div><button class="btn light" onclick="toggleDark()">Umschalten</button></div>
 
- <section class="page" id="live">
+  <h3 style="margin-top:25px">📏 Seitenleistenbreite</h3><p class="muted">Stelle ein, wie breit deine Seitenleiste sein soll.</p>
 
-  <div class="card">
+  <div class="settings-row"><div style="flex:1;min-width:0"><strong>🖥️ PC / Desktop</strong><p class="muted">Breite der Seitenleiste auf dem PC.</p><input id="desktop-width" class="setting-control" type="range" min="180" max="350" step="5" value="245" oninput="setSidebarWidth('desktop',this.value)"></div><div class="setting-value" id="desktop-width-value">245 px</div></div>
 
-   <h2>🔴 HugoSMP Live</h2>
+  <div class="settings-row"><div style="flex:1;min-width:0"><strong>📱 Handy</strong><p class="muted">Breite der Seitenleiste auf dem Handy.</p><input id="mobile-width" class="setting-control" type="range" min="100" max="200" step="5" value="125" oninput="setSidebarWidth('mobile',this.value)"></div><div class="setting-value" id="mobile-width-value">125 px</div></div>
 
-   <p class="muted">Was passiert gerade auf dem Server?</p>
+  <p class="muted" style="font-size:12px;margin-top:16px">Deine Einstellungen werden automatisch auf diesem Gerät gespeichert.</p>
 
-   <div class="notice">Hier erscheinen später News, Events und aktuelle Spielerzahlen.</div>
+ </div></section>
 
-  </div>
-
- </section>
-
- <section class="page" id="chat">
-
-  <div class="card">
-
-   <h2>💬 Globaler Chat</h2>
-
-   <p class="muted">Unterhalte dich mit der HugoTrade-Community.</p>
-
-   <div class="notice">Demo-Chat: Nachrichten sind noch nicht für andere Nutzer sichtbar.</div>
-
-   <div class="chat-box" id="chat-box"><div class="empty">Noch keine Nachrichten.</div></div>
-
-   <form class="row" onsubmit="send(event)">
-
-    <input id="chat-input" class="field" placeholder="Nachricht schreiben..." required>
-
-    <button class="btn">Senden</button>
-
-   </form>
-
-  </div>
-
- </section>
-
- <section class="page" id="favorites">
-
-  <div class="card">
-
-   <h2>⭐ Merkliste</h2>
-
-   <p class="muted">Deine gespeicherten Angebote, Items und Schematics.</p>
-
-   <div id="favorite-list" class="item-grid"><div class="empty">Noch nichts gespeichert.</div></div>
-
-  </div>
-
- </section>
-
- <section class="page" id="settings">
-
-  <div class="card">
-
-   <h2>⚙️ Einstellungen</h2>
-
-   <div class="settings-row">
-
-    <div>
-
-     <strong>Schriftgröße</strong>
-
-     <p class="muted">Passe die Textgröße an.</p>
-
-    </div>
-
-    <select id="font-setting" class="field" style="max-width:130px;margin:0" onchange="setFont(this.value)">
-
-     <option value="15">Mittel</option>
-
-     <option value="13">Klein</option>
-
-     <option value="17">Groß</option>
-
-     <option value="19">Sehr groß</option>
-
-    </select>
-
-   </div>
-
-   <div class="settings-row">
-
-    <div>
-
-     <strong>🌙 Dunkles Design</strong>
-
-     <p class="muted">Helles oder dunkles Design.</p>
-
-    </div>
-
-    <button class="btn light" onclick="toggleDark()">Umschalten</button>
-
-   </div>
-
-   <h3 style="margin-top:25px">📏 Seitenleistenbreite</h3>
-
-   <p class="muted">Stelle ein, wie breit deine Seitenleiste sein soll.</p>
-
-   <div class="settings-row">
-
-    <div style="flex:1;min-width:0">
-
-     <strong>🖥️ PC / Desktop</strong>
-
-     <p class="muted">Breite der Seitenleiste auf dem PC.</p>
-
-     <input id="desktop-width" class="setting-control" type="range" min="180" max="350" step="5" value="245" oninput="setSidebarWidth('desktop',this.value)">
-
-    </div>
-
-    <div class="setting-value" id="desktop-width-value">245 px</div>
-
-   </div>
-
-   <div class="settings-row">
-
-    <div style="flex:1;min-width:0">
-
-     <strong>📱 Handy</strong>
-
-     <p class="muted">Breite der Seitenleiste auf dem Handy.</p>
-
-     <input id="mobile-width" class="setting-control" type="range" min="100" max="200" step="5" value="125" oninput="setSidebarWidth('mobile',this.value)">
-
-    </div>
-
-    <div class="setting-value" id="mobile-width-value">125 px</div>
-
-   </div>
-
-   <p class="muted" style="font-size:12px;margin-top:16px">Deine Einstellungen werden automatisch auf diesem Gerät gespeichert.</p>
-
-  </div>
-
- </section>
-
-</main>
-
-</div>
+</main></div>
 
 <script>
 
-const names={
+const names={home:"🏠 Startseite",profile:"👤 Profil",market:"🛒 Marktplatz",spawner:"👾 Spawner",analysis:"📈 Item-Analyse",schematics:"🗺️ Schematics",orders:"📦 Orders",live:"🔴 Live",chat:"💬 Globaler Chat",favorites:"⭐ Merkliste",settings:"⚙️ Einstellungen"};
 
- home:"🏠 Startseite",
+function page(id,button){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));if(button)button.classList.add("active");document.getElementById("heading").textContent=names[id];}
 
- profile:"👤 Profil",
+function filter(input,id){let term=input.value.toLowerCase();document.querySelectorAll("#"+id+" .item").forEach(x=>x.style.display=x.textContent.toLowerCase().includes(term)?"":"none");}
 
- market:"🛒 Marktplatz",
+function analyse(){let term=document.getElementById("item-search").value.trim(),out=document.getElementById("analysis-result");if(!term){out.textContent="🔎 Suche ein Item.";return;}let safe=term.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));out.innerHTML="<strong>"+safe+"</strong><br><br>Aktueller Preis: Noch keine Serverdaten<br>Preisentwicklung: Noch keine historischen Daten";}
 
- spawner:"👾 Spawner",
+function send(e){e.preventDefault();let input=document.getElementById("chat-input"),box=document.getElementById("chat-box");if(box.querySelector(".empty"))box.innerHTML="";let msg=document.createElement("div");msg.className="message";let name=document.createElement("strong");name.textContent="Chicken Live: ";let text=document.createElement("span");text.textContent=input.value;msg.append(name,text);box.append(msg);input.value="";}
 
- analysis:"📈 Item-Analyse",
+function saveSetting(key,value){try{localStorage.setItem(key,String(value));}catch(e){}}
 
- schematics:"🗺️ Schematics",
+function loadSetting(key,fallback){try{return localStorage.getItem(key)||fallback;}catch(e){return fallback;}}
 
- orders:"📦 Orders",
+function setSidebarWidth(type,value){let width=Number(value);if(type==="desktop"){width=Math.min(350,Math.max(180,width));document.documentElement.style.setProperty("--sidebar-width",width+"px");document.getElementById("desktop-width-value").textContent=width+" px";saveSetting("hugotrade-desktop-width",width);}else{width=Math.min(200,Math.max(100,width));document.documentElement.style.setProperty("--mobile-sidebar-width",width+"px");document.getElementById("mobile-width-value").textContent=width+" px";saveSetting("hugotrade-mobile-width",width);}}
 
- live:"🔴 Live",
+function setFont(value){let size=Number(value);if(![13,15,17,19].includes(size))size=15;document.body.style.fontSize=size+"px";document.getElementById("font-setting").value=String(size);saveSetting("hugotrade-font-size",size);}
 
- chat:"💬 Globaler Chat",
+function toggleDark(){document.body.classList.toggle("dark");saveSetting("hugotrade-dark",document.body.classList.contains("dark")?"yes":"no");}
 
- favorites:"⭐ Merkliste",
+function loadSettings(){let desktop=Number(loadSetting("hugotrade-desktop-width","245")),mobile=Number(loadSetting("hugotrade-mobile-width","125")),font=loadSetting("hugotrade-font-size","15"),dark=loadSetting("hugotrade-dark","no");if(!Number.isFinite(desktop))desktop=245;if(!Number.isFinite(mobile))mobile=125;desktop=Math.min(350,Math.max(180,desktop));mobile=Math.min(200,Math.max(100,mobile));document.getElementById("desktop-width").value=desktop;document.getElementById("mobile-width").value=mobile;setSidebarWidth("desktop",desktop);setSidebarWidth("mobile",mobile);setFont(font);if(dark==="yes")document.body.classList.add("dark");}
 
- settings:"⚙️ Einstellungen"
+/* Profil-Links funktionieren über GitHub Pages. */
 
-};
+let currentProfile="ChickenLive";
 
-function page(id,button){
+function openProfile(username){username=String(username||"ChickenLive").replace(/[^a-zA-Z0-9_]/g,"").slice(0,16);if(!username)username="ChickenLive";location.hash="/profile/"+username;renderProfile(username);let b=[...document.querySelectorAll(".nav-btn")].find(x=>x.textContent.includes("Profil"));page("profile",b);}
 
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+function renderProfile(username){currentProfile=username;document.getElementById("profile-name").textContent=username;document.getElementById("profile-playername").textContent=username;document.getElementById("profile-skin").src="https://mc-heads.net/body/"+encodeURIComponent(username)+"/180";document.getElementById("profile-url").textContent=location.origin+location.pathname+"#/profile/"+encodeURIComponent(username);renderVouches();}
 
- document.getElementById(id).classList.add("active");
+function copyProfileLink(){let url=location.origin+location.pathname+"#/profile/"+encodeURIComponent(currentProfile);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>alert("Profil-Link kopiert!")).catch(()=>prompt("Profil-Link kopieren:",url));}else prompt("Profil-Link kopieren:",url);}
 
- document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));
+function getVouches(){try{return JSON.parse(localStorage.getItem("hugotrade-vouches")||"{}");}catch(e){return {};}}
 
- button.classList.add("active");
+function renderVouches(){let all=getVouches(),vouches=all[currentProfile]||[];document.getElementById("profile-vouches").textContent=vouches.length;let list=document.getElementById("vouch-list");list.innerHTML="";if(!vouches.length){list.innerHTML='<div class="empty">⭐ Noch keine Vouches vorhanden.</div>';return;}vouches.slice().reverse().forEach(v=>{let entry=document.createElement("div");entry.className="vouch-entry";let left=document.createElement("div"),name=document.createElement("strong"),date=document.createElement("div");name.textContent=v.from;date.className="muted";date.style.fontSize="11px";date.textContent=v.date;left.append(name,date);let right=document.createElement("span");right.className="vouch-count";right.textContent="+1 ⭐";entry.append(left,right);list.append(entry);});}
 
- document.getElementById("heading").textContent=names[id];
+function giveDemoVouch(){if(currentProfile.toLowerCase()==="chickenlive"){alert("Du kannst dir selbst keinen Vouch geben!");return;}let from=prompt("Dein Spielername:");if(!from||!from.trim())return;let cleanFrom=from.trim().replace(/[^a-zA-Z0-9_]/g,"");if(!cleanFrom)return;let all=getVouches();if(!all[currentProfile])all[currentProfile]=[];if(all[currentProfile].some(v=>v.from.toLowerCase()===cleanFrom.toLowerCase())){alert("Du hast diesem Spieler bereits einen Demo-Vouch gegeben.");return;}all[currentProfile].push({from:cleanFrom,date:new Date().toLocaleDateString("de-DE")});localStorage.setItem("hugotrade-vouches",JSON.stringify(all));renderVouches();alert("Demo-Vouch wurde hinzugefügt! ⭐");}
 
-}
+function profileTab(tab,button){document.querySelectorAll(".profile-tab").forEach(b=>b.classList.remove("active"));button.classList.add("active");document.getElementById("profile-inventory").innerHTML=tab==="invsee"?"🎒<p>Inventardaten noch nicht verfügbar.</p>":"💜<p>Enderchest-Daten noch nicht verfügbar.</p>";}
 
-function filter(input,id){
+function loadProfileRoute(){let match=location.hash.match(/^#\/profile\/([^/]+)$/);if(match){let username=decodeURIComponent(match[1]);renderProfile(username);let b=[...document.querySelectorAll(".nav-btn")].find(x=>x.textContent.includes("Profil"));page("profile",b);}}
 
- let term=input.value.toLowerCase();
-
- document.querySelectorAll("#"+id+" .item").forEach(x=>{
-
-  x.style.display=x.textContent.toLowerCase().includes(term)?"":"none";
-
- });
-
-}
-
-function analyse(){
-
- let term=document.getElementById("item-search").value.trim();
-
- let out=document.getElementById("analysis-result");
-
- if(!term){
-
-  out.textContent="🔎 Suche ein Item.";
-
-  return;
-
- }
-
- let safe=term.replace(/[&<>"']/g,c=>({
-
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-
- }[c]));
-
- out.innerHTML="<strong>"+safe+"</strong><br><br>Aktueller Preis: Noch keine Serverdaten<br>Preisentwicklung: Noch keine historischen Daten";
-
-}
-
-function send(e){
-
- e.preventDefault();
-
- let input=document.getElementById("chat-input");
-
- let box=document.getElementById("chat-box");
-
- if(box.querySelector(".empty"))box.innerHTML="";
-
- let msg=document.createElement("div");
-
- msg.className="message";
-
- let name=document.createElement("strong");
-
- name.textContent="Chicken Live: ";
-
- let text=document.createElement("span");
-
- text.textContent=input.value;
-
- msg.append(name,text);
-
- box.append(msg);
-
- input.value="";
-
-}
-
-function saveSetting(key,value){
-
- try{
-
-  localStorage.setItem(key,String(value));
-
- }catch(e){}
-
-}
-
-function loadSetting(key,fallback){
-
- try{
-
-  return localStorage.getItem(key) || fallback;
-
- }catch(e){
-
-  return fallback;
-
- }
-
-}
-
-function setSidebarWidth(type,value){
-
- let width=Number(value);
-
- if(type==="desktop"){
-
-  width=Math.min(350,Math.max(180,width));
-
-  document.documentElement.style.setProperty("--sidebar-width",width+"px");
-
-  document.getElementById("desktop-width-value").textContent=width+" px";
-
-  saveSetting("hugotrade-desktop-width",width);
-
- }else{
-
-  width=Math.min(200,Math.max(100,width));
-
-  document.documentElement.style.setProperty("--mobile-sidebar-width",width+"px");
-
-  document.getElementById("mobile-width-value").textContent=width+" px";
-
-  saveSetting("hugotrade-mobile-width",width);
-
- }
-
-}
-
-function setFont(value){
-
- let size=Number(value);
-
- if(![13,15,17,19].includes(size))size=15;
-
- document.body.style.fontSize=size+"px";
-
- document.getElementById("font-setting").value=String(size);
-
- saveSetting("hugotrade-font-size",size);
-
-}
-
-function toggleDark(){
-
- document.body.classList.toggle("dark");
-
- saveSetting("hugotrade-dark",document.body.classList.contains("dark")?"yes":"no");
-
-}
-
-function loadSettings(){
-
- let desktop=Number(loadSetting("hugotrade-desktop-width","245"));
-
- let mobile=Number(loadSetting("hugotrade-mobile-width","125"));
-
- let font=loadSetting("hugotrade-font-size","15");
-
- let dark=loadSetting("hugotrade-dark","no");
-
- if(!Number.isFinite(desktop))desktop=245;
-
- if(!Number.isFinite(mobile))mobile=125;
-
- desktop=Math.min(350,Math.max(180,desktop));
-
- mobile=Math.min(200,Math.max(100,mobile));
-
- document.getElementById("desktop-width").value=desktop;
-
- document.getElementById("mobile-width").value=mobile;
-
- setSidebarWidth("desktop",desktop);
-
- setSidebarWidth("mobile",mobile);
-
- setFont(font);
-
- if(dark==="yes")document.body.classList.add("dark");
-
-}
-
-loadSettings();
+loadSettings();loadProfileRoute();
 
 </script>
 
 </body>
 
 </html>
-  
